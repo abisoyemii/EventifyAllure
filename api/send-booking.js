@@ -81,8 +81,8 @@ export default async function handler(req, res) {
           }
         ],
         replyTo: {
-          email: 'bookings@eventifyallure.co',
-          name: 'EventifyAllure Bookings'
+          email: email,
+          name: name
         },
         subject: `New EventifyAllure Booking Request from ${name}`,
         htmlContent
