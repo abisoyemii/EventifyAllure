@@ -79,8 +79,8 @@ export default async function handler(req, res) {
           }
         ],
         replyTo: {
-          email: process.env.BREVO_SENDER_EMAIL,
-          name: 'EventifyAllure'
+          email: email,
+          name: name
         },
         subject: `New EventifyAllure Inquiry from ${name}`,
         htmlContent
