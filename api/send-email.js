@@ -1,3 +1,9 @@
+import {
+  logResendFailure,
+  ResendDeliveryError,
+  sendNotification
+} from '../lib/email.js';
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -13,7 +19,17 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!process.env.BREVO_API_KEY || !process.env.BREVO_SENDER_EMAIL || !process.env.LEAD_RECIPIENT_EMAIL) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+
+  if (!apiKey) {
+    console.error('Email service configuration error: RESEND_API_KEY is missing.');
+    return res.status(500).json({ error: 'Email service is not configured.' });
+  }
+
+  const recipient = process.env.LEAD_RECIPIENT_EMAIL?.trim();
+
+  if (!recipient) {
+    console.error('Email service configuration error: LEAD_RECIPIENT_EMAIL is missing.');
     return res.status(500).json({ error: 'Email service is not configured.' });
   }
 
@@ -38,7 +54,7 @@ export default async function handler(req, res) {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailRegex.test(email)) {
+    if (typeof email !== 'string' || !emailRegex.test(email)) {
       return res.status(400).json({
         error: 'Please provide a valid email address.'
       });
@@ -60,6 +76,7 @@ export default async function handler(req, res) {
       <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
     `;
 
+<<<<<<< HEAD
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
@@ -82,16 +99,21 @@ export default async function handler(req, res) {
           email: email,
           name: name
         },
+=======
+    try {
+      await sendNotification(apiKey, {
+        to: recipient,
+        replyTo: email,
+>>>>>>> 6d2ea1c (Message)
         subject: `New EventifyAllure Inquiry from ${name}`,
-        htmlContent
-      })
-    });
+        html: htmlContent
+      });
+    } catch (error) {
+      if (!(error instanceof ResendDeliveryError)) {
+        throw error;
+      }
 
-    const result = await response.json();
-
-    if (!response.ok) {
-      console.error('Brevo error:', result);
-
+      logResendFailure('Inquiry email delivery failed:', error);
       return res.status(502).json({
         error: 'Unable to send the inquiry.'
       });
@@ -102,7 +124,7 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    console.error('Email API error:', error);
+    console.error('Email API error:', error instanceof Error ? error.name : 'Unknown error');
 
     return res.status(500).json({
       error: 'Something went wrong while sending your inquiry.'
