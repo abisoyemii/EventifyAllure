@@ -319,10 +319,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;}
 /* ============ HERO ============ */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;}
 .hero-bg{position:absolute;inset:-6%;z-index:-2;}
-.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;opacity:0;animation:heroCrossfade 21s var(--ease) infinite;}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%;opacity:0;animation:heroCrossfade 28s var(--ease) infinite;}
 .hero-bg img:nth-child(1){animation-delay:0s;}
 .hero-bg img:nth-child(2){animation-delay:-7s;}
 .hero-bg img:nth-child(3){animation-delay:-14s;}
+.hero-bg img:nth-child(4){animation-delay:-21s;}
 @keyframes heroCrossfade{
   0%,24%{opacity:1;transform:scale(1.01) translateY(0);}
   34%,90%{opacity:0;transform:scale(1.045) translateY(-1%);}
@@ -479,18 +480,24 @@ body.loaded .hero-fade.d1{transition-delay:.55s;}body.loaded .hero-fade.d2{trans
 @media (prefers-reduced-motion:reduce){
   .hero-bg img{animation:none;opacity:0;transform:none;}
   .hero-bg img:first-child{opacity:1;}
-  .strip-track{animation:none!important;}
+  .strip-card img{transition:none;transform:none!important;}
   .folio-tile img,.folio-tile .veil,.folio-tile .meta{transition:none;}
 }
 
 /* ============ GALLERY STRIP ============ */
-.strip{overflow:hidden;padding:clamp(3rem,6vw,4.5rem) 0;background:var(--paper);}
-.strip-track{display:flex;gap:1.2rem;width:max-content;animation:marquee 56s linear infinite;}
-.strip:hover .strip-track{animation-play-state:paused;}
-.strip-card{width:clamp(220px,24vw,320px);aspect-ratio:4/5;overflow:hidden;flex:none;position:relative;}
-.strip-card:nth-child(even){transform:translateY(1.6rem);}
+.strip{background:var(--paper);}
+.strip-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(9rem,18vw,15rem);gap:clamp(.65rem,1.3vw,1.2rem);width:100%;}
+.strip-card{grid-column:span 2;overflow:hidden;min-width:0;position:relative;}
+.strip-card:first-child{grid-row:span 2;}
 .strip-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s;}
 .strip-card:hover img{transform:scale(1.08);}
+@media (max-width:760px){
+  .strip-track{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(10rem,36vw,16rem);}
+  .strip-card:first-child{grid-column:span 2;grid-row:auto;}
+}
+@media (max-width:520px){
+  .strip-track{grid-auto-rows:clamp(9rem,44vw,14rem);gap:.65rem;}
+}
 
 /* ============ TESTIMONIALS ============ */
 .testi{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden;}
@@ -623,11 +630,12 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;po
 <div id="top">
 
   <!-- ============ HERO ============ -->
-  <header class="hero" aria-label="Luxury event tablescape with white florals and candlelight">
-    <div class="hero-bg" aria-hidden="true">
-      <img src="images/babyshower4.jpeg" alt="Blue floral tablescape with candlelight, layered place settings and glass vessels" fetchpriority="high" width="768" height="1024">
-      <img src="images/last.jpeg" alt="" loading="lazy" width="1200" height="1600">
-      <img src="images/proposal2.jpeg" alt="White floral heart proposal installation overlooking a river at sunset" loading="lazy" width="768" height="1024">
+  <header class="hero" aria-label="Luxury event décor and styling">
+    <div class="hero-bg" data-parallax="0.06" aria-hidden="true">
+      <img src="images/eventdecor1.jpeg" alt="" fetchpriority="high" width="941" height="1672">
+      <img src="images/proposal2.jpeg" alt="" loading="lazy" decoding="async" width="768" height="1024">
+      <img src="images/weddings1.jpeg" alt="" loading="lazy" decoding="async" width="1152" height="2048">
+      <img src="images/floral3.jpeg" alt="" loading="lazy" decoding="async" width="1148" height="2048">
     </div>
     <div class="hero-inner">
       <div class="hero-eyebrow hero-fade d1">Luxury Event Décor &amp; Styling</div>
@@ -636,8 +644,8 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;po
         <span class="line"><span class="line-inner">in Minneapolis, MN</span></span>
       </h1>
       <p class="hero-tag hero-fade d2">Beautifully curated, down to the last detail.</p>
-      <!-- <p class="hero-lede hero-fade d2">A Minnesota based studio transforming celebrations into intentional, unforgettable experiences, from intimate gatherings to grand occasions.</p> -->
-      <!-- <div class="hero-ctas hero-fade d3"> -->
+      <p class="hero-lede hero-fade d3">From custom backdrops and balloon installations to florals and layered tablescapes, we shape the full room around your vision.</p>
+      <div class="hero-ctas hero-fade d3">
         <a class="btn btn-solid" href="/booking" data-cursor><span>Book Your Event</span><span class="arr">→</span></a>
         <a href="/services" class="btn btn-line" data-cursor><span>View Services</span></a>
       </div>
@@ -704,17 +712,17 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;po
       <div class="svc-grid">
         <div class="svc-media reveal">
           <div class="frame media-frame"><img id="svcImg" src="images/babyshower4.jpeg" alt="Blue floral tablescape with candlelight and layered place settings" width="768" height="1024" loading="lazy"></div>
-          <div class="cap"><span>Tablescape Detail</span><span>EventifyAllure</span></div>
+          <div class="cap"><span id="svcCaption">Tablescape Detail</span><span>EventifyAllure</span></div>
         </div>
         <div class="svc-list reveal" style="--d:.15s">
-          <a class="svc-row" href="/services" data-img="images/eventdecor1.jpeg" data-cursor><span class="n">01</span><span class="name">Event Décor &amp; Styling</span><span class="tag">Full Service</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/custombackdrops4.jpeg" data-cursor><span class="n">02</span><span class="name">Custom Backdrops &amp; Installations</span><span class="tag">Bespoke</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/baloon2.jpeg" data-cursor><span class="n">03</span><span class="name">Balloon Styling</span><span class="tag">Statement</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/tablescape1.jpeg" data-cursor><span class="n">04</span><span class="name">Tablescape Design</span><span class="tag">Layered</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/floral1.jpeg" data-cursor><span class="n">05</span><span class="name">Floral Styling</span><span class="tag">Textural</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/milesstones1.jpeg" data-cursor><span class="n">06</span><span class="name">Birthdays &amp; Milestones</span><span class="tag">Personal</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/babyshower2.jpeg" data-cursor><span class="n">07</span><span class="name">Baby Showers &amp; Gender Reveals</span><span class="tag">Celebratory</span><span class="go">→</span></a>
-          <a class="svc-row" href="/services" data-img="images/weddings2.jpeg" data-cursor><span class="n">08</span><span class="name">Weddings &amp; Bridal Events</span><span class="tag">Romantic</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/eventdecor2.jpeg" data-alt="White floral centerpiece and elegant reception table styling" data-caption="Event Décor &amp; Styling" data-cursor><span class="n">01</span><span class="name">Event Décor &amp; Styling</span><span class="tag">Full Service</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/custombackdrops4.jpeg" data-alt="Pastel birthday dessert display framed by multicolour balloons and a candy-themed backdrop" data-caption="Custom Backdrops" data-cursor><span class="n">02</span><span class="name">Custom Backdrops &amp; Installations</span><span class="tag">Bespoke</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/baloon2.jpeg" data-alt="Olive green, ivory and gold balloon installation around a themed backdrop" data-caption="Balloon Styling" data-cursor><span class="n">03</span><span class="name">Balloon Styling</span><span class="tag">Statement</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/tablescape1.jpeg" data-alt="Warm-toned floral centerpiece and layered dinner table setting" data-caption="Tablescape Design" data-cursor><span class="n">04</span><span class="name">Tablescape Design</span><span class="tag">Layered</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/floral1.jpeg" data-alt="Sculptural orange floral centerpiece on a styled event table" data-caption="Floral Styling" data-cursor><span class="n">05</span><span class="name">Floral Styling</span><span class="tag">Textural</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/milesstones1.jpeg" data-alt="Black and gold fortieth birthday balloon backdrop" data-caption="Birthdays &amp; Milestones" data-cursor><span class="n">06</span><span class="name">Birthdays &amp; Milestones</span><span class="tag">Personal</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/babyshower2.jpeg" data-alt="Blue and white baby shower balloon installation with a welcome backdrop" data-caption="Baby Showers" data-cursor><span class="n">07</span><span class="name">Baby Showers &amp; Gender Reveals</span><span class="tag">Celebratory</span><span class="go">→</span></a>
+          <a class="svc-row" href="/services" data-img="images/weddings2.jpeg" data-alt="Wedding table and floral details styled by EventifyAllure" data-caption="Weddings &amp; Bridal" data-cursor><span class="n">08</span><span class="name">Weddings &amp; Bridal Events</span><span class="tag">Romantic</span><span class="go">→</span></a>
         </div>
       </div>
     </div>
@@ -731,51 +739,60 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;po
         <p class="note reveal" style="--d:.2s">A considered edit of our custom backdrops, balloon work, tablescapes, florals, weddings and event styling.</p>
       </div>
       <div class="folio-grid">
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.05s"><img src="images/eventdecor1.jpeg" alt="Blue and white event table styling with glassware and candles" loading="lazy" decoding="async" width="941" height="1672"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.05s"><img src="images/milestones3.jpeg" alt="Pink and lilac floral celebration tablescape with balloon accents" loading="lazy" decoding="async" width="1200" height="1600"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Event Decor</span><span class="num">01</span></div>
         </a>
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.1s"><img src="images/custombackdrops4.jpeg" alt="Emerald green and gold 45th birthday backdrop with floral accents" loading="lazy" decoding="async" width="2880" height="5120"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.1s"><img src="images/custombackdrop2.jpeg" alt="White floral ceremony backdrop with draping and violet lighting" loading="lazy" decoding="async" width="1290" height="1874"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Custom Backdrops</span><span class="num">02</span></div>
         </a>
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.15s"><img src="images/baloon2.jpeg" alt="Olive green, ivory and gold balloon installation around a themed backdrop" loading="lazy" decoding="async" width="1068" height="1473"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.15s"><img src="images/baloon3.jpeg" alt="Pastel balloon installation with colorful candy-themed set pieces" loading="lazy" decoding="async" width="1200" height="1600"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Balloon Decor</span><span class="num">03</span></div>
         </a>
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.2s"><img src="images/tablescape1.jpeg" alt="Warm-toned floral centerpiece and layered dinner table setting" loading="lazy" decoding="async" width="900" height="1600"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.2s"><img src="images/tablescape2.jpeg" alt="Refined reception table setting with floral details" loading="lazy" decoding="async" width="576" height="1024"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Tablescapes</span><span class="num">04</span></div>
         </a>
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.25s"><img src="images/weddings2.jpeg" alt="Wedding reception table with white florals and candlelight" loading="lazy" decoding="async" width="1154" height="2048"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.25s"><img src="images/weddings3.jpeg" alt="Wedding reception décor styled by EventifyAllure" loading="lazy" decoding="async" width="1144" height="2048"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Weddings</span><span class="num">05</span></div>
         </a>
-        <a class="folio-tile" href="#contact" data-cursor>
-          <div class="ph media-frame reveal" style="--d:.3s"><img src="images/floral1.jpeg" alt="Sculptural orange floral centerpiece on a styled event table" loading="lazy" decoding="async" width="1290" height="1725"></div>
+        <a class="folio-tile" href="/portfolio" data-cursor>
+          <div class="ph media-frame reveal" style="--d:.3s"><img src="images/floral4.jpeg" alt="White floral arrangements framing a softly lit draped backdrop" loading="lazy" decoding="async" width="1160" height="2048"></div>
           <div class="veil"></div>
           <div class="meta"><span class="cat">Floral Designs</span><span class="num">06</span></div>
         </a>
       </div>
+      <p class="note reveal" style="margin:3.5rem auto 0;text-align:center;"><a href="/portfolio" style="text-decoration:underline;text-underline-offset:4px;">Explore the full portfolio →</a></p>
     </div>
   </section>
 
-  <!-- ============ GALLERY STRIP ============ -->
-  <div class="strip" aria-label="Gallery of styled events">
-    <div class="strip-track" id="stripTrack">
-      <div class="strip-card"><img src="images/custombackdrops1.jpeg" alt="White draped fiftieth birthday backdrop with a cake display" loading="lazy" width="900" height="1600"></div>
-      <div class="strip-card"><img src="images/baloon1.jpeg" alt="Blue and silver balloon installation with illuminated lettering" loading="lazy" width="1087" height="1446"></div>
-      <div class="strip-card"><img src="images/milestones2.jpeg" alt="Space-themed birthday tablescape with astronaut decorations" loading="lazy" width="1200" height="1600"></div>
-      <div class="strip-card"><img src="images/floral2.jpeg" alt="Tall white floral centerpiece with candlelight and place settings" loading="lazy" width="1144" height="2048"></div>
-      <div class="strip-card"><img src="images/floral3.jpeg" alt="White floral arrangements and candlelit reception styling" loading="lazy" width="1148" height="2048"></div>
-      <div class="strip-card"><img src="images/tablescape2.jpeg" alt="Refined reception table setting with floral details" loading="lazy" width="576" height="1024"></div>
+  <!-- ============ DETAIL GALLERY ============ -->
+  <section class="section strip" aria-labelledby="detailGalleryTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Design details</span>
+          <h2 class="reveal" style="--d:.1s" id="detailGalleryTitle">Thoughtful <em>from every angle.</em></h2>
+        </div>
+        <p class="note reveal" style="--d:.2s">A closer look at layered tablescapes, sculptural florals, custom backdrops and balloon installations.</p>
+      </div>
+      <div class="strip-track" id="stripTrack">
+        <div class="strip-card reveal" style="--d:.05s"><img src="images/custombackdrops1.jpeg" alt="White draped fiftieth birthday backdrop with a cake display" loading="lazy" decoding="async" width="900" height="1600"></div>
+        <div class="strip-card reveal" style="--d:.1s"><img src="images/custombackdrops3.jpeg" alt="Racing-themed first birthday backdrop framed by red, black and white balloons" loading="lazy" decoding="async" width="1241" height="2001"></div>
+        <div class="strip-card reveal" style="--d:.15s"><img src="images/baloon1.jpeg" alt="Blue and silver balloon installation with illuminated lettering" loading="lazy" decoding="async" width="1087" height="1446"></div>
+        <div class="strip-card reveal" style="--d:.2s"><img src="images/milestones2.jpeg" alt="Space-themed birthday tablescape with astronaut decorations" loading="lazy" decoding="async" width="1200" height="1600"></div>
+        <div class="strip-card reveal" style="--d:.25s"><img src="images/floral2.jpeg" alt="Tall white floral centerpiece with candlelight and place settings" loading="lazy" decoding="async" width="1144" height="2048"></div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- ============ TESTIMONIALS ============ -->
   <section class="section testi">
@@ -1020,8 +1037,8 @@ burger.addEventListener('click', () => toggleMenu(!menu.classList.contains('open
 menu.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => toggleMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 
-/* Duplicate marquee and strip tracks for seamless loop */
-['marqueeTrack', 'stripTrack'].forEach(id => {
+/* Duplicate the text marquee for a seamless loop */
+['marqueeTrack'].forEach(id => {
   const t = document.getElementById(id);
   t.innerHTML += t.innerHTML;
 });
@@ -1076,13 +1093,28 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* Services image swap */
 (function(){
   const img = document.getElementById('svcImg');
+  const caption = document.getElementById('svcCaption');
+  let swapTimer;
   document.querySelectorAll('.svc-row').forEach(row => {
-    row.addEventListener('mouseenter', () => {
+    const swapImage = () => {
+      clearTimeout(swapTimer);
       const src = row.dataset.img;
-      if (img.getAttribute('src') === src) return;
+      if (img.getAttribute('src') === src) {
+        img.alt = row.dataset.alt || '';
+        caption.textContent = row.dataset.caption || '';
+        img.style.opacity = 1;
+        return;
+      }
       img.style.opacity = 0;
-      setTimeout(() => { img.src = src; img.style.opacity = 1; }, 220);
-    });
+      swapTimer = setTimeout(() => {
+        img.src = src;
+        img.alt = row.dataset.alt || '';
+        caption.textContent = row.dataset.caption || '';
+        img.style.opacity = 1;
+      }, 220);
+    };
+    row.addEventListener('mouseenter', swapImage);
+    row.addEventListener('focus', swapImage);
   });
 })();
 
