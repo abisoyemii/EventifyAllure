@@ -101,13 +101,41 @@ document.querySelectorAll('.faq-item').forEach(item => {
 /* ============ PORTFOLIO LIGHTBOX (Home / Portfolio pages) ============ */
 const lbTiles = Array.from(document.querySelectorAll('[data-lightbox]'));
 const lightbox = document.getElementById('lightbox');
+const portfolioFilters = Array.from(document.querySelectorAll('[data-portfolio-filter]'));
+const portfolioTiles = Array.from(document.querySelectorAll('#portfolioGrid [data-category]'));
+const portfolioCount = document.getElementById('portfolioCount');
+
+if (portfolioFilters.length && portfolioTiles.length) {
+  function applyPortfolioFilter(category) {
+    let visibleCount = 0;
+    portfolioTiles.forEach(tile => {
+      const visible = category === 'all' || tile.dataset.category === category;
+      tile.hidden = !visible;
+      if (visible) visibleCount++;
+    });
+    portfolioFilters.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.portfolioFilter === category));
+    });
+    if (portfolioCount) {
+      portfolioCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'installation' : 'installations'}`;
+    }
+  }
+
+  portfolioFilters.forEach(button => {
+    button.addEventListener('click', () => applyPortfolioFilter(button.dataset.portfolioFilter));
+  });
+}
+
 if (lbTiles.length && lightbox) {
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCat = document.getElementById('lightboxCat');
   let lbIndex = 0;
+  const visibleTiles = () => lbTiles.filter(tile => !tile.hidden);
   function openLightbox(i){
+    const shownTiles = visibleTiles();
     lbIndex = i;
-    const tile = lbTiles[lbIndex];
+    const tile = shownTiles[lbIndex];
+    if (!tile) return;
     const img = tile.querySelector('.folio-image');
     const cat = tile.querySelector('.cat');
     lightboxImg.classList.remove('active');
@@ -119,10 +147,17 @@ if (lbTiles.length && lightbox) {
     document.body.style.overflow = 'hidden';
   }
   function closeLightbox(){ lightbox.classList.remove('open'); document.body.style.overflow=''; }
-  function showLightbox(delta){ openLightbox((lbIndex + delta + lbTiles.length) % lbTiles.length); }
-  lbTiles.forEach((tile, i) => {
-    tile.addEventListener('click', () => openLightbox(i));
-    tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); } });
+  function showLightbox(delta){
+    const shownTiles = visibleTiles();
+    if (shownTiles.length) openLightbox((lbIndex + delta + shownTiles.length) % shownTiles.length);
+  }
+  lbTiles.forEach(tile => {
+    const openTile = () => {
+      const index = visibleTiles().indexOf(tile);
+      if (index >= 0) openLightbox(index);
+    };
+    tile.addEventListener('click', openTile);
+    tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTile(); } });
   });
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxPrev = document.getElementById('lightboxPrev');

@@ -76,35 +76,10 @@ export default async function handler(req, res) {
       <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
     `;
 
-<<<<<<< HEAD
-    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: {
-        'accept': 'application/json',
-        'api-key': process.env.BREVO_API_KEY,
-        'content-type': 'application/json'
-      },
-      body: JSON.stringify({
-        sender: {
-          name: 'EventifyAllure',
-          email: process.env.BREVO_SENDER_EMAIL
-        },
-        to: [
-          {
-            email: process.env.LEAD_RECIPIENT_EMAIL,
-            name: 'EventifyAllure'
-          }
-        ],
-        replyTo: {
-          email: email,
-          name: name
-        },
-=======
     try {
       await sendNotification(apiKey, {
         to: recipient,
         replyTo: email,
->>>>>>> 6d2ea1c (Message)
         subject: `New EventifyAllure Inquiry from ${name}`,
         html: htmlContent
       });
